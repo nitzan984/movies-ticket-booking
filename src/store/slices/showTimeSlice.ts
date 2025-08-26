@@ -19,7 +19,13 @@ const initialState: ShowTimeState = {
   selectedShowtime: null,
 };
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
+
 export const generateSeats = (showtime: Showtime): Seat[] => {
+  if (!showtime || !showtime.rows || !showtime.seatsPerRow) {
+    throw new Error("Invalid showtime data provided");
+  }
+
   const seats: Seat[] = [];
   showtime.rows.forEach((row, rowIndex) => {
     for (let seatNumber = 1; seatNumber <= showtime.seatsPerRow; seatNumber++) {
@@ -47,67 +53,151 @@ export const generateSeats = (showtime: Showtime): Seat[] => {
 
 export const fetchShowTimes = createAsyncThunk<Showtime[]>(
   "showtimes/fetch",
-  async () => {
-    const response = await fetch("http://localhost:3001/showtimes");
-    if (!response.ok) {
-      throw new Error("Failed to fetch showtimes");
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/showtimes`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json();
+      if (!Array.isArray(data)) {
+        throw new Error("Invalid response format: expected array");
+      }
+      return data;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Failed to fetch showtimes"
+      );
     }
-    return await response.json();
   }
 );
 
+const handleSaveSeats = async (seats: Seat[]): Promise<Seat[]> => {
+  if (!seats || seats.length === 0) {
+    return [];
+  }
 
-const handleSaveSeats = async (seats: Seat[]) => {
   try {
     const responses = await Promise.all(
-      seats.map(seat =>
-        fetch(`http://localhost:3001/seats`, {
+      seats.map(async (seat) => {
+        const response = await fetch(`${API_BASE_URL}/seats`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify(seat),
-        })
-      )
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to save seat ${seat.id}: ${response.status}`);
+        }
+
+        return response.json();
+      })
     );
-    return await Promise.all(responses.map(res => res.json()));
+
+    return responses;
   } catch (error) {
     console.error("Error saving seats:", error);
-    throw error;
+    throw new Error(
+      `Failed to save seats: ${
+        error instanceof Error ? error.message : "Unknown error"
+      }`
+    );
   }
 };
 
+const handleDeleteSeat = async (seatId: string): Promise<void> => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/seats/${seatId}`, {
+      method: "DELETE",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to delete seat ${seatId}: ${response.status}`);
+    }
+  } catch (error) {
+    console.error("Error deleting seat:", error);
+    throw new Error(
+      `Failed to delete seat: ${
+        error instanceof Error ? error.message : "Unknown error"
+      }`
+    );
+  }
+};
 
 export const createNewShowTime = createAsyncThunk<Showtime, Showtime>(
   "showtimes/create",
-  async (showtime: Showtime) => {
-    const response = await fetch("http://localhost:3001/showtimes", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(showtime),
-    });
-    if (!response.ok) {
-      throw new Error("Failed to create showtime");
+  async (showtime: Showtime, { rejectWithValue }) => {
+    try {
+      if (!showtime || !showtime.id) {
+        throw new Error("Invalid showtime data provided");
+      }
+
+      const response = await fetch(`${API_BASE_URL}/showtimes`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(showtime),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const createdShowtime = await response.json();
+
+      // Save seats after showtime creation
+      try {
+        const seats = generateSeats(showtime);
+        await handleSaveSeats(seats);
+      } catch (seatError) {
+        console.warn("Showtime created but seat generation failed:", seatError);
+        // Don't fail the entire operation if seats can't be created
+      }
+
+      return createdShowtime;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Failed to create showtime"
+      );
     }
-    // Save seats after showtime creation
-    const seats = generateSeats(showtime);
-    await handleSaveSeats(seats);
-    return await response.json();
   }
 );
 
 export const removeShowTime = createAsyncThunk<string, string>(
   "showtimes/delete",
-  async (id: string) => {
-    const response = await fetch(`http://localhost:3001/showtimes/${id}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) {
-      throw new Error("Failed to delete showtime");
+  async (id: string, { rejectWithValue }) => {
+    try {
+      if (!id || typeof id !== "string") {
+        throw new Error("Invalid showtime ID provided");
+      }
+      const allSeats = await fetch(`${API_BASE_URL}/seats`);
+      if (!allSeats.ok) {
+        throw new Error(
+          `Failed to fetch seats for showtime ${id}: ${allSeats.status}`
+        );
+      }
+      const seats = await allSeats.json();
+      const showTimeSeats = seats.filter(
+        (seat: Seat) => seat.showtimeId === id
+      );
+      await Promise.all(
+        showTimeSeats.map((seat: Seat) => handleDeleteSeat(seat.id))
+      );
+      const response = await fetch(`${API_BASE_URL}/showtimes/${id}`, {
+        method: "DELETE",
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return id;
+    } catch (error) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : "Failed to delete showtime"
+      );
     }
-    return id;
   }
 );
 
@@ -116,15 +206,21 @@ const showTimeSlice = createSlice({
   initialState,
   reducers: {
     addShowTime: (state, action: PayloadAction<Showtime>) => {
-      state.showTimes.push(action.payload);
+      const exists = state.showTimes.some((st) => st.id === action.payload.id);
+      if (!exists) {
+        state.showTimes.push(action.payload);
+      }
     },
     removeShowtimeLocal: (state, action: PayloadAction<string>) => {
       state.showTimes = state.showTimes.filter(
         (showtime) => showtime.id !== action.payload
       );
     },
-    setSelectedShowtime: (state, action: PayloadAction<Showtime>) => {
+    setSelectedShowtime: (state, action: PayloadAction<Showtime | null>) => {
       state.selectedShowtime = action.payload;
+    },
+    clearError: (state) => {
+      state.error = null;
     },
   },
   extraReducers: (builder) => {
@@ -139,7 +235,10 @@ const showTimeSlice = createSlice({
       })
       .addCase(fetchShowTimes.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to fetch showtimes";
+        state.error =
+          (action.payload as string) ||
+          action.error.message ||
+          "Failed to fetch showtimes";
       })
       .addCase(createNewShowTime.pending, (state) => {
         state.loading = true;
@@ -147,11 +246,19 @@ const showTimeSlice = createSlice({
       })
       .addCase(createNewShowTime.fulfilled, (state, action) => {
         state.loading = false;
-        state.showTimes.push(action.payload);
+        const exists = state.showTimes.some(
+          (st) => st.id === action.payload.id
+        );
+        if (!exists) {
+          state.showTimes.push(action.payload);
+        }
       })
       .addCase(createNewShowTime.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to create showtime";
+        state.error =
+          (action.payload as string) ||
+          action.error.message ||
+          "Failed to create showtime";
       })
       .addCase(removeShowTime.pending, (state) => {
         state.loading = true;
@@ -165,12 +272,19 @@ const showTimeSlice = createSlice({
       })
       .addCase(removeShowTime.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || "Failed to delete showtime";
+        state.error =
+          (action.payload as string) ||
+          action.error.message ||
+          "Failed to delete showtime";
       });
   },
 });
 
-export const { addShowTime, removeShowtimeLocal, setSelectedShowtime } =
-  showTimeSlice.actions;
+export const {
+  addShowTime,
+  removeShowtimeLocal,
+  setSelectedShowtime,
+  clearError,
+} = showTimeSlice.actions;
 
 export default showTimeSlice.reducer;
