@@ -125,49 +125,11 @@
   ],
   "showtimes": [
     {
-      "id": "1",
-      "movieId": "1",
+      "id": "oepv519DLWkq6AmJVdd_8",
       "theaterId": "1",
-      "startTime": "2025-08-15T14:00:00",
-      "endTime": "2025-08-15T16:22:00",
-      "price": 12.99,
-      "seatsPerRow": 10,
-      "rows": [
-        "A",
-        "B",
-        "C",
-        "D"
-      ],
-      "availableSeats": 40,
-      "totalSeats": 40
-    },
-    {
-      "id": "2",
       "movieId": "1",
-      "theaterId": "1",
-      "startTime": "2025-08-15T19:30:00",
-      "endTime": "2025-08-15T21:52:00",
-      "price": 15.99,
-      "seatsPerRow": 10,
-      "rows": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F"
-      ],
-      "availableSeats": 60,
-      "totalSeats": 60
-    },
-    {
-      "id": "3",
-      "movieId": "4",
-      "theaterId": "2",
-      "startTime": "2025-08-15T16:00:00",
-      "endTime": "2025-08-15T18:28:00",
-      "price": 13.99,
-      "seatsPerRow": 10,
+      "startTime": "2025-08-25T21:47",
+      "endTime": "2025-08-25T21:47",
       "rows": [
         "A",
         "B",
@@ -175,25 +137,1548 @@
         "D",
         "E"
       ],
-      "availableSeats": 50,
-      "totalSeats": 50
+      "seatsPerRow": 10,
+      "availableSeats": 46,
+      "totalSeats": 50,
+      "price": 10
     },
     {
-      "id": "4",
-      "movieId": "3",
+      "id": "BSxJllY2EG5FtmXc-RQW1",
       "theaterId": "3",
-      "startTime": "2025-08-15T20:00:00",
-      "endTime": "2025-08-15T22:32:00",
-      "price": 14.99,
-      "seatsPerRow": 10,
+      "movieId": "2",
+      "startTime": "2025-08-25T21:48",
+      "endTime": "2025-08-25T21:48",
       "rows": [
         "A",
         "B",
-        "C"
+        "C",
+        "D",
+        "E"
       ],
-      "availableSeats": 30,
-      "totalSeats": 30
+      "seatsPerRow": 10,
+      "availableSeats": 47,
+      "totalSeats": 50,
+      "price": 10
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ",
+      "theaterId": "3",
+      "movieId": "3",
+      "startTime": "2025-08-26T07:48",
+      "endTime": "2025-08-30T07:54",
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "seatsPerRow": 10,
+      "availableSeats": 48,
+      "totalSeats": 50,
+      "price": 10
     }
   ],
-  "seats": []
+  "seats": [
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A1",
+      "row": "A",
+      "number": 1,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A2",
+      "row": "A",
+      "number": 2,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A3",
+      "row": "A",
+      "number": 3,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A4",
+      "row": "A",
+      "number": 4,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A5",
+      "row": "A",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A6",
+      "row": "A",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A7",
+      "row": "A",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A8",
+      "row": "A",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A9",
+      "row": "A",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-A10",
+      "row": "A",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B1",
+      "row": "B",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B2",
+      "row": "B",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B3",
+      "row": "B",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B4",
+      "row": "B",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B5",
+      "row": "B",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B6",
+      "row": "B",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B7",
+      "row": "B",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B8",
+      "row": "B",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B9",
+      "row": "B",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-B10",
+      "row": "B",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C1",
+      "row": "C",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C2",
+      "row": "C",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C3",
+      "row": "C",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C4",
+      "row": "C",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C5",
+      "row": "C",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C6",
+      "row": "C",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C7",
+      "row": "C",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C8",
+      "row": "C",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C9",
+      "row": "C",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-C10",
+      "row": "C",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D1",
+      "row": "D",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D2",
+      "row": "D",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D3",
+      "row": "D",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D4",
+      "row": "D",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D5",
+      "row": "D",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D6",
+      "row": "D",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D7",
+      "row": "D",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D8",
+      "row": "D",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D9",
+      "row": "D",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-D10",
+      "row": "D",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E1",
+      "row": "E",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E2",
+      "row": "E",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E3",
+      "row": "E",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E4",
+      "row": "E",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E5",
+      "row": "E",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E6",
+      "row": "E",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E7",
+      "row": "E",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E8",
+      "row": "E",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E9",
+      "row": "E",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "oepv519DLWkq6AmJVdd_8-E10",
+      "row": "E",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "oepv519DLWkq6AmJVdd_8"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A1",
+      "row": "A",
+      "number": 1,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E10",
+      "row": "E",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A2",
+      "row": "A",
+      "number": 2,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A3",
+      "row": "A",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A4",
+      "row": "A",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A5",
+      "row": "A",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A6",
+      "row": "A",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A7",
+      "row": "A",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A8",
+      "row": "A",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A9",
+      "row": "A",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-A10",
+      "row": "A",
+      "number": 10,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B1",
+      "row": "B",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B2",
+      "row": "B",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B3",
+      "row": "B",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B4",
+      "row": "B",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B5",
+      "row": "B",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B6",
+      "row": "B",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B7",
+      "row": "B",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B8",
+      "row": "B",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B9",
+      "row": "B",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-B10",
+      "row": "B",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C1",
+      "row": "C",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C2",
+      "row": "C",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C3",
+      "row": "C",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C4",
+      "row": "C",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C5",
+      "row": "C",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C6",
+      "row": "C",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C7",
+      "row": "C",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C8",
+      "row": "C",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C9",
+      "row": "C",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-C10",
+      "row": "C",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D1",
+      "row": "D",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D2",
+      "row": "D",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D3",
+      "row": "D",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D4",
+      "row": "D",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D5",
+      "row": "D",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D6",
+      "row": "D",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D7",
+      "row": "D",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D8",
+      "row": "D",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D9",
+      "row": "D",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-D10",
+      "row": "D",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E1",
+      "row": "E",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E2",
+      "row": "E",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E3",
+      "row": "E",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E4",
+      "row": "E",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E5",
+      "row": "E",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E6",
+      "row": "E",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E7",
+      "row": "E",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E8",
+      "row": "E",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "BSxJllY2EG5FtmXc-RQW1-E9",
+      "row": "E",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "BSxJllY2EG5FtmXc-RQW1"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A1",
+      "row": "A",
+      "number": 1,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E6",
+      "row": "E",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E7",
+      "row": "E",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E8",
+      "row": "E",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E9",
+      "row": "E",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E10",
+      "row": "E",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A2",
+      "row": "A",
+      "number": 2,
+      "isAvailable": false,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A3",
+      "row": "A",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A4",
+      "row": "A",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A5",
+      "row": "A",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A6",
+      "row": "A",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A7",
+      "row": "A",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A8",
+      "row": "A",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A9",
+      "row": "A",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-A10",
+      "row": "A",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B1",
+      "row": "B",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B2",
+      "row": "B",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B3",
+      "row": "B",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B4",
+      "row": "B",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B5",
+      "row": "B",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B6",
+      "row": "B",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B7",
+      "row": "B",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B8",
+      "row": "B",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B9",
+      "row": "B",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-B10",
+      "row": "B",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "vip",
+      "price": 22.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C1",
+      "row": "C",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C2",
+      "row": "C",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C3",
+      "row": "C",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C4",
+      "row": "C",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C5",
+      "row": "C",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C6",
+      "row": "C",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C7",
+      "row": "C",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C8",
+      "row": "C",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C9",
+      "row": "C",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-C10",
+      "row": "C",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D1",
+      "row": "D",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D2",
+      "row": "D",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D3",
+      "row": "D",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D4",
+      "row": "D",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D5",
+      "row": "D",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D6",
+      "row": "D",
+      "number": 6,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D7",
+      "row": "D",
+      "number": 7,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D8",
+      "row": "D",
+      "number": 8,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D9",
+      "row": "D",
+      "number": 9,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-D10",
+      "row": "D",
+      "number": 10,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E1",
+      "row": "E",
+      "number": 1,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E2",
+      "row": "E",
+      "number": 2,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E3",
+      "row": "E",
+      "number": 3,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E4",
+      "row": "E",
+      "number": 4,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    },
+    {
+      "id": "6aFeVeMDxjgDOeUeOMfwZ-E5",
+      "row": "E",
+      "number": 5,
+      "isAvailable": true,
+      "isSelected": false,
+      "type": "premium",
+      "price": 18.99,
+      "showtimeId": "6aFeVeMDxjgDOeUeOMfwZ"
+    }
+  ]
 }

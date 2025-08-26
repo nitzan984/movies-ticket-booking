@@ -1,18 +1,17 @@
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { Button } from './ui/button';
 import { type Seat } from '../types';
-import { type RootState } from '../store';
 import { toggleSeatSelection } from '../store/slices/bookingSlice';
 import { cn } from '../lib/utils';
+import { useAppDispatch, useAppSelector } from '../store';
 
 interface SeatMapProps {
   seats: Seat[];
 }
 
 const SeatMap: React.FC<SeatMapProps> = ({ seats }) => {
-  const dispatch = useDispatch();
-  const { selectedSeats } = useSelector((state: RootState) => state.booking);
+  const dispatch = useAppDispatch();
+  const { selectedSeats } = useAppSelector((state) => state.booking);
 
   const handleSeatClick = (seat: Seat) => {
     if (!seat.isAvailable) return;

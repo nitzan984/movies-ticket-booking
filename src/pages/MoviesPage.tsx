@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux'; 
-import { type RootState, type AppDispatch } from '../store'; 
+import { useAppDispatch, useAppSelector } from '../store'; 
 import MovieCard from '../components/MovieCard';
 import MovieFilters from '../components/MovieFilters';
 import { AlertCircle } from 'lucide-react';
 import { fetchMovies } from '../store/slices/moviesSlice'; 
+import Loading from '../components/Loading';
+import DisplayError from '../components/DisplayError';
 
 const MoviesPage: React.FC = () => {
-  const dispatch: AppDispatch = useDispatch(); 
+  const dispatch = useAppDispatch(); 
   
-  const { filteredMovies, loading, error } = useSelector((state: RootState) => state.movies);
+  const { filteredMovies, loading, error } = useAppSelector((state) => state.movies);
 
   useEffect(() => {
     dispatch(fetchMovies()); 
@@ -17,23 +18,13 @@ const MoviesPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex justify-center items-center min-h-64">
-          <div className="text-lg">Loading movies...</div>
-        </div>
-      </div>
+      <Loading message="Loading movies..." />
     );
   }
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col items-center justify-center min-h-64 text-center">
-          <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-          <h2 className="text-xl font-semibold mb-2">Error Loading Movies</h2>
-          <p className="text-muted-foreground">{error}</p>
-        </div>
-      </div>
+      <DisplayError message={error || "Failed to load movies."} />
     );
   }
 

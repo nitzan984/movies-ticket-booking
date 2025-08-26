@@ -1,10 +1,113 @@
 # Movie Ticket Booking System
 
-A modern, responsive React-b## Available Scripts
+A modern, responsive movie ticket booking system built with React, TypeScript, Redux Toolkit, and Tailwind CSS. Features include seat selection, filtering, showtime management, booking confirmation, and comprehensive testing.
 
--   `npm run dev` - Start development server
--   `npm run build` - Build for production
--   `npm run preview## Testing
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── CreateMovieForm.tsx
+│   ├── CreateShowTimeForm.tsx
+│   ├── DisplayError.tsx
+│   ├── Loading.tsx
+│   ├── List.tsx
+│   ├── MovieCard.tsx
+│   ├── MovieFilters.tsx
+│   ├── SeatMap.tsx
+│   ├── ShowtimeCard.tsx
+│   └── ui/
+│       ├── badge.tsx
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── form.tsx
+│       ├── input.tsx
+│       ├── label.tsx
+│       ├── sonner.tsx
+│       └── textarea.tsx
+├── pages/
+│   ├── AdminPage.tsx
+│   ├── BookingConfirmationPage.tsx
+│   ├── MoviesPage.tsx
+│   ├── SeatSelectionPage.tsx
+│   ├── ShowtimesPage.tsx
+├── store/
+│   ├── index.ts
+│   └── slices/
+│       ├── bookingSlice.ts
+│       ├── moviesSlice.ts
+│       ├── seatsSlice.ts
+│       └── showTimeSlice.ts
+├── lib/
+│   └── utils.ts
+├── types/
+│   └── index.ts
+└── test/
+    ├── setupTests.ts
+    └── __mocks__/
+        └── fileMock.js
+```
+
+## Features
+
+- **Movie Listings**: Browse movies with filtering by genre and rating
+- **Search Functionality**: Search movies by title
+- **Showtime Display**: View available showtimes for selected movies
+- **Interactive Seat Selection**: Visual seat map with different seat types
+- **Booking Management**: Complete booking flow with confirmation
+- **Responsive Design**: Optimized for desktop and mobile devices
+- **State Management**: Redux Toolkit for efficient state handling
+- **Type Safety**: Full TypeScript implementation
+- **Error Handling**: User-friendly error messages and loading states
+- **Testing**: Comprehensive unit and integration tests
+
+## Tech Stack
+
+- **Frontend Framework**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **State Management**: Redux Toolkit
+- **Async Data**: React Query (for API calls)
+- **Styling**: Tailwind CSS v3
+- **UI Components**: shadcn/ui
+- **Routing**: React Router v6
+- **Testing**: Jest & React Testing Library
+- **Icons**: Lucide React
+- **Mock API**: json-server
+
+## Installation & Setup
+
+1. **Clone the repository**
+    ```bash
+    git clone <repository-url>
+    cd movie-ticket-booking-system
+    ```
+2. **Install dependencies**
+    ```bash
+    npm install
+    ```
+3. **Start the mock API server**
+    ```bash
+    npm run start:api
+    ```
+    This will start the API server on `http://localhost:3001`.
+4. **Start the development server**
+    ```bash
+    npm run dev
+    ```
+5. **Open your browser**
+    Navigate to `http://localhost:5173`
+
+## Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
+- `npm run lint` - Run ESLint
+- `npm run start:api` - Start the mock JSON API server
+
+## Testing
 
 The project includes comprehensive unit and integration tests for critical components and functionality:
 
@@ -22,22 +125,70 @@ npm run test:coverage
 npm run test:ui
 ```
 
-### Test Structure
-Tests are organized in `__tests__` directories alongside the source code:
+Test files are located in `src/components/__tests__/`, `src/pages/__tests__/`, and `src/store/slices/__tests__/` and cover:
+- Component rendering
+- User interactions
+- State management
+- Error handling
 
-```
-src/
-├── components/__tests__/
-│   ├── MovieCard.test.tsx        # Movie display component tests
-│   ├── MovieFilters.test.tsx     # Search and filter tests (8 tests)
-│   ├── SeatMap.test.tsx          # Interactive seat selection tests (16 tests)
-│   └── ShowtimeCard.test.tsx     # Showtime display tests (18 tests)
-├── lib/__tests__/
-│   └── utils.test.ts             # Utility function tests
-├── pages/__tests__/
-│   └── MoviesPage.test.tsx       # Page component tests
-└── store/slices/__tests__/
-    └── moviesSlice.test.ts       # Redux slice tests
+## Mock API Configuration
+
+The application uses `json-server` to serve mock data from `db.json`.
+
+- **db.json**: Contains static data for `movies`, `theaters`, `showtimes`, and `seats`.
+- **API Endpoints**:
+    - `http://localhost:3001/movies`
+    - `http://localhost:3001/theaters`
+    - `http://localhost:3001/showtimes`
+    - `http://localhost:3001/showtimes?movieId=<id>` (to filter showtimes by movie)
+    - `http://localhost:3001/seats?showtimeId=<id>` (to fetch seats for a specific showtime)
+
+## State Management
+
+The application uses Redux Toolkit for state management with three main slices:
+
+- **Movies Slice**: Manages movie data and filtering
+- **Booking Slice**: Manages the booking flow state, seat selection, and pricing
+- **Seats Slice**: Manages the availability and details of all seats for a given showtime
+
+## Responsive Design
+
+- Mobile-first approach
+- Flexible grid layouts
+- Touch-friendly interactions
+- Optimized navigation for small screens
+
+## Error Handling
+
+- Input validation for search and filters
+- Graceful handling of missing data
+- User-friendly error messages
+- Loading states for better UX
+
+## Performance Optimizations
+
+- Efficient Redux state updates
+- Memoized components where appropriate
+- Optimized re-renders
+- Lazy loading considerations
+
+## Quality Assurance
+
+- **TypeScript**: Full type safety throughout the application
+- **ESLint**: Comprehensive linting rules for code consistency
+- **Testing**: 56+ test cases with Jest and React Testing Library
+- **Coverage**: High test coverage on critical components and business logic
+
+## Development Guidelines
+
+- Follow TypeScript best practices
+- Write tests for new components and features
+- Use real Redux stores in tests (avoid mocking when possible)
+- Follow the existing project structure and naming conventions
+
+## License
+
+This project is licensed under the MIT License.
 ```
 
 ### Testing Highlights

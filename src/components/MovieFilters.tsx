@@ -1,32 +1,38 @@
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Input } from './ui/input';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { type RootState } from '../store';
-import { setSearchQuery, setSelectedGenres, setSelectedRatings, clearFilters } from '../store/slices/moviesSlice';
-import { Search, X } from 'lucide-react';
+import React from "react";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
+import {
+  useAppDispatch,
+  useAppSelector,    
+} from "../store";
+import {
+  setSearchQuery,
+  setSelectedGenres,
+  setSelectedRatings,
+  clearFilters,
+} from "../store/slices/moviesSlice";
+import { Search, X } from "lucide-react";
 
 const MovieFilters: React.FC = () => {
-  const dispatch = useDispatch();
-  const { searchQuery, selectedGenres, selectedRatings, movies } = useSelector(
-    (state: RootState) => state.movies
-  );
+  const dispatch = useAppDispatch();
+  const { searchQuery, selectedGenres, selectedRatings, movies } =
+    useAppSelector((state) => state.movies);
 
   // Get unique genres and ratings from all movies
-  const allGenres = Array.from(new Set(movies.flatMap(movie => movie.genre)));
-  const allRatings = Array.from(new Set(movies.map(movie => movie.rating)));
+  const allGenres = Array.from(new Set(movies.flatMap((movie) => movie.genre)));
+  const allRatings = Array.from(new Set(movies.map((movie) => movie.rating)));
 
   const handleGenreToggle = (genre: string) => {
     const newGenres = selectedGenres.includes(genre)
-      ? selectedGenres.filter(g => g !== genre)
+      ? selectedGenres.filter((g) => g !== genre)
       : [...selectedGenres, genre];
     dispatch(setSelectedGenres(newGenres));
   };
 
   const handleRatingToggle = (rating: string) => {
     const newRatings = selectedRatings.includes(rating)
-      ? selectedRatings.filter(r => r !== rating)
+      ? selectedRatings.filter((r) => r !== rating)
       : [...selectedRatings, rating];
     dispatch(setSelectedRatings(newRatings));
   };
@@ -35,7 +41,8 @@ const MovieFilters: React.FC = () => {
     dispatch(clearFilters());
   };
 
-  const hasActiveFilters = searchQuery || selectedGenres.length > 0 || selectedRatings.length > 0;
+  const hasActiveFilters =
+    searchQuery || selectedGenres.length > 0 || selectedRatings.length > 0;
 
   return (
     <div className="bg-card p-6 rounded-lg shadow-sm border mb-6">
@@ -55,7 +62,11 @@ const MovieFilters: React.FC = () => {
 
         {/* Clear Filters */}
         {hasActiveFilters && (
-          <Button variant="outline" onClick={handleClearFilters} className="shrink-0">
+          <Button
+            variant="outline"
+            onClick={handleClearFilters}
+            className="shrink-0"
+          >
             <X className="w-4 h-4 mr-2" />
             Clear Filters
           </Button>

@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useSelector, useDispatch } from "react-redux";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -9,20 +8,21 @@ import {
   CardTitle,
 } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
-import { type RootState } from "../store";
+import { useAppDispatch, useAppSelector, type RootState } from "../store";
 import {
   resetBooking,
   updateSeatAvailability,
 } from "../store/slices/bookingSlice";
 import { CheckCircle, Calendar, Clock, MapPin, Ticket } from "lucide-react";
 import { toast } from "sonner";
+import { formatDate, formatTime } from "../lib/utils";
 
 const BookingConfirmationPage: React.FC = () => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const { selectedMovie, selectedShowtime, selectedSeats, totalPrice } =
-    useSelector((state: RootState) => state.booking);
+    useAppSelector((state: RootState) => state.booking);
 
   useEffect(() => {
     if (!selectedMovie || !selectedShowtime || selectedSeats.length === 0) {
@@ -71,11 +71,7 @@ const BookingConfirmationPage: React.FC = () => {
     navigate("/");
   };
 
-  // const handleBackToMovies = () => {
-  //   dispatch(resetBooking());
-  //   navigate('/');
-  // };
-
+  
   if (!selectedMovie || !selectedShowtime || selectedSeats.length === 0) {
     return (
       <div className="container mx-auto px-4 py-8">
@@ -86,22 +82,7 @@ const BookingConfirmationPage: React.FC = () => {
     );
   }
 
-  const formatTime = (dateString: string) => {
-    return new Date(dateString).toLocaleTimeString("en-US", {
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    });
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
+  
 
   const bookingId = `BK${Date.now().toString().slice(-6)}`;
 

@@ -1,12 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
 import { Card, CardContent } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { type Showtime,type Theater } from '../types';
 import { setSelectedShowtime } from '../store/slices/bookingSlice';
 import { Clock, MapPin, Users } from 'lucide-react';
+import { formatDate, formatTime } from '../lib/utils';
+import { useAppDispatch } from '../store';
 
 interface ShowtimeCardProps {
   showtime: Showtime;
@@ -15,27 +16,11 @@ interface ShowtimeCardProps {
 
 const ShowtimeCard: React.FC<ShowtimeCardProps> = ({ showtime, theater }) => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const handleSelectSeats = () => {
     dispatch(setSelectedShowtime(showtime));
     navigate(`/booking/${showtime.id}/seats`);
-  };
-
-  const formatTime = (dateString: string) => {
-    return new Date(dateString).toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    });
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-    });
   };
 
   const isAvailable = showtime.availableSeats > 0;

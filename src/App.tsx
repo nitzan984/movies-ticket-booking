@@ -8,6 +8,7 @@ import BookingConfirmationPage from "./pages/BookingConfirmationPage";
 import "./index.css";
 import { Film, Popcorn, Projector } from "lucide-react";
 import { Toaster } from 'sonner';
+import AdminPage from "./pages/AdminPage";
 
 
 function App() {  
@@ -44,6 +45,10 @@ function App() {
               <Route
                 path="/booking/confirmation"
                 element={<BookingConfirmationPage />}
+              />
+              <Route
+                path="/admin"
+                element={<AdminPage />}
               />
             </Routes>
           </main>

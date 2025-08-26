@@ -1,0 +1,87 @@
+flowchart TD
+    %% Main App Entry
+    A[App.tsx] -->|Renders| B[MoviesPage.tsx]
+    A -->|Renders| C[ShowtimesPage.tsx]
+    A -->|Renders| D[SeatSelectionPage.tsx]
+    A -->|Renders| E[BookingConfirmationPage.tsx]
+
+    %% Movies Page
+    B -->|Renders| F[MovieFilters.tsx]
+    B -->|Renders| G[MovieCard.tsx]
+    B -->|Uses| S1["useSelector (moviesSlice)"]
+    B -->|Dispatches| S2["useDispatch (fetchMoviesAPI)"]
+    S2 -->|API Call| API1["/api/movies"]
+    S2 -->|Updates| S3["moviesSliceState"]
+
+    %% MovieCard
+    G -->|Receives| P1["props: movie"]
+    G -->|Renders| UI1[card.tsx]
+    G -->|Renders| UI2[button.tsx]
+
+    %% MovieFilters
+    F -->|Receives| P2["props: filters, onChange"]
+    F -->|Renders| UI3[input.tsx]
+    F -->|Updates| S3
+
+    %% Showtimes Page
+    C -->|Renders| H[ShowtimeCard.tsx]
+    C -->|Uses| S4["useSelector (moviesSlice)"]
+    C -->|Dispatches| S5["useDispatch (fetchShowtimesAPI)"]
+    S5 -->|API Call| API2["/api/showtimes"]
+    S5 -->|Updates| S3
+
+    %% ShowtimeCard
+    H -->|Receives| P3["props: showtime"]
+    H -->|Renders| UI1
+
+    %% Seat Selection Page
+    D -->|Renders| I[SeatMap.tsx]
+    D -->|Uses| S6["useSelector (seatsSlice)"]
+    D -->|Dispatches| S7["useDispatch (fetchSeatsAPI)"]
+    S7 -->|API Call| API3["/api/seats"]
+    S7 -->|Updates| S8["seatsSliceState"]
+
+    %% SeatMap
+    I -->|Receives| P4["props: seats, onSelect"]
+    I -->|Renders| UI2
+    I -->|Updates| S8
+
+    %% Booking Confirmation Page
+    E -->|Uses| S9["useSelector (bookingSlice)"]
+    E -->|Dispatches| S10["useDispatch (confirmBookingAPI)"]
+    S10 -->|API Call| API4["/api/bookings"]
+    S10 -->|Updates| S11["bookingSliceState"]
+
+    %% Store Slices
+    subgraph ReduxStore
+        S3
+        S8
+        S11
+    end
+
+    %% UI Components
+    subgraph UIComponents
+        UI1
+        UI2
+        UI3
+    end
+
+    %% Hooks
+    subgraph Hooks
+        S1
+        S2
+        S4
+        S5
+        S6
+        S7
+        S9
+        S10
+    end
+
+    %% API
+    subgraph API
+        API1
+        API2
+        API3
+        API4
+    end

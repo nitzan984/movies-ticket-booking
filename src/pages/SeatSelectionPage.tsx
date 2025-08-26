@@ -1,31 +1,38 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import SeatMap from '../components/SeatMap';
-import { type AppDispatch, type RootState } from '../store';
+import { useAppDispatch, useAppSelector, type AppDispatch } from '../store';
 import { clearSelection, resetBooking, setSelectedMovie, setSelectedShowtime } from '../store/slices/bookingSlice';
 import { AlertCircle, ArrowLeft, ShoppingCart } from 'lucide-react';
-import { initializeSeatsForShowtime, updateSeatAvailability, selectSeatsByShowtimeId } from '../store/slices/seatsSlice';
+import { updateSeatAvailability, selectSeatsByShowtimeId, fetchSeatsByShowtimeId } from '../store/slices/seatsSlice';
 import { toast } from 'sonner';
+import { formatDate, formatTime } from '../lib/utils';
+import Loading from '../components/Loading';
+import DisplayError from '../components/DisplayError';
 
 const SeatSelectionPage: React.FC = () => {
   const { showtimeId } = useParams<{ showtimeId: string }>();
   const navigate = useNavigate();
-  const dispatch: AppDispatch = useDispatch();
+  const dispatch: AppDispatch = useAppDispatch();
   // Create a ref to track which showtime is currently being initialized to prevent duplicates
-  const initializationRef = useRef<string | null>(null);
   
   const { 
     selectedMovie,     
     selectedShowtime,  
     selectedSeats,     
     totalPrice         
-  } = useSelector((state: RootState) => state.booking);
-  
-  const { loading, error, currentShowtimeId } = useSelector((state: RootState) => state.seats);
-  const seats = useSelector((state: RootState) => showtimeId ? selectSeatsByShowtimeId(state, showtimeId) : []);
+  } = useAppSelector((state) => state.booking);
+
+  const { loading, error, currentShowtimeId } = useAppSelector((state) => state.seats);
+  const seats = useAppSelector((state) => showtimeId ? selectSeatsByShowtimeId(state, showtimeId) : []);
+
+  useEffect(() => {
+    if (showtimeId && seats.length === 0) {
+      dispatch(fetchSeatsByShowtimeId(showtimeId));
+    }
+  }, [showtimeId, seats.length, dispatch]);
 
   useEffect(() => {
     const fetchMissingData = async () => {
@@ -50,12 +57,7 @@ const SeatSelectionPage: React.FC = () => {
       // then we're in a legitimate "no seats found" state and shouldn't try to fetch/initialize
       if (selectedMovie && selectedShowtime && seats.length === 0 && currentShowtimeId === showtimeId) {
         return;
-      }
-      
-      // Prevent duplicate initialization by checking if this showtime is already being processed
-      if (initializationRef.current === showtimeId) {
-        return; // Exit early to prevent duplicate API calls
-      }
+      }      
       
       // Check if required movie or showtime data is missing from Redux state
       if (!selectedMovie || !selectedShowtime) {
@@ -76,23 +78,14 @@ const SeatSelectionPage: React.FC = () => {
           }
 
           const movieData = await movieResponse.json();
-          
           dispatch(setSelectedMovie(movieData));     
           dispatch(setSelectedShowtime(showtimeData)); 
           
-          initializationRef.current = showtimeId;
-          dispatch(initializeSeatsForShowtime(showtimeId));
         } catch (error) {
           toast.error(`Failed to fetch missing data: ${error}`);
           navigate('/');
         }
-      } else {
-        
-        if (showtimeId && initializationRef.current !== showtimeId) {
-          initializationRef.current = showtimeId; // Mark as being initialized
-          dispatch(initializeSeatsForShowtime(showtimeId)); // Initialize seats
-        }
-      }
+      } 
     };
 
     fetchMissingData();
@@ -115,7 +108,6 @@ const SeatSelectionPage: React.FC = () => {
     } catch (error) {            
       toast.error(`Failed to book seats. Please try again. ${error}`);
       // Re-fetch seats to revert optimistic updates and show current state
-      dispatch(initializeSeatsForShowtime(showtimeId!)); 
     }
   };
 
@@ -126,25 +118,16 @@ const SeatSelectionPage: React.FC = () => {
 
   if (loading) {
     return (
-      // Container with responsive padding and margins
-      <div className="container mx-auto px-4 py-8">
-        {/* Centered loading indicator */}
-        <div className="flex justify-center items-center min-h-64">
-          <div className="text-lg">Loading seats...</div>
-        </div>
-      </div>
+      <Loading message="Loading seats..." />
     );
   }
-
 
   if (error) {
     return (
       
       <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col items-center justify-center min-h-64 text-center">
-          <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-          <h2 className="text-xl font-semibold mb-2">Error Loading Seats</h2>
-          <p className="text-muted-foreground">{error}</p>
+        <div className="flex flex-col  text-center">
+          <DisplayError message={error || "Failed to load movies."} />
           <Button onClick={() => { dispatch(resetBooking()); navigate('/'); }} className="mt-4">
             Back to Movies
           </Button>
@@ -169,26 +152,6 @@ const SeatSelectionPage: React.FC = () => {
       </div>
     );
   }
-
-
-  const formatTime = (dateString: string) => {
-    // Convert ISO date string to localized time format (e.g., "2:30 PM")
-    return new Date(dateString).toLocaleTimeString('en-US', {
-      hour: 'numeric',        
-      minute: '2-digit',     
-      hour12: true,          
-    });
-  };
-
-  const formatDate = (dateString: string) => {
-    // Convert ISO date string to localized date format (e.g., "Monday, August 7, 2025")
-    return new Date(dateString).toLocaleDateString('en-US', {
-      weekday: 'long',       
-      year: 'numeric',       
-      month: 'long',         
-      day: 'numeric',        
-    });
-  };
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
